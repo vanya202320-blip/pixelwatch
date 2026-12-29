@@ -1,0 +1,15 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Compile
+        run: cl /O2 /EHsc /DUNICODE /D_UNICODE /std:c++17 main.cpp user32.lib gdi32.lib comctl32.lib shell32.lib /Fe:pixelwatch.exe /link /SUBSYSTEM:WINDOWS
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixelwatch-exe
+          path: pixelwatch.exe
